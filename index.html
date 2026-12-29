@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My tasks</title>
+  <meta name="description" content="Add, edit and complete your tasks. Everything is saved in your browser.">
+  <meta name="theme-color" content="#dcebe1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e3b2e'/%3E%3Cpath d='M8 7v18M13.5 7v18M19 7v18M24.5 7v18M5 21 27.5 11' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/tasks.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#list">Skip to the task list</a>
+
+  <header class="top">
+    <div>
+      <h1>My tasks</h1>
+      <p id="summary" class="summary"></p>
+    </div>
+    <div class="search">
+      <label for="search" class="visually-hidden">Search tasks</label>
+      <input id="search" type="search" placeholder="Search tasks" autocomplete="off" dir="auto">
+    </div>
+  </header>
+
+  <main>
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <!-- One button per day. The marks count the tasks still open on that day. -->
+    <section class="week" aria-labelledby="week-title">
+      <h2 id="week-title">Next seven days</h2>
+      <ul id="week" class="week-days"></ul>
+    </section>
+
+    <div class="layout">
+      <form id="add-form" class="add" novalidate>
+        <h2>Add a task</h2>
+
+        <div class="field field-title">
+          <label for="new-title">What needs doing?</label>
+          <input id="new-title" name="title" type="text" maxlength="120" autocomplete="off" dir="auto" aria-describedby="new-title-error">
+          <p id="new-title-error" class="field-error" hidden></p>
+        </div>
+
+        <!-- Small screens only: unfolds the two optional fields below. -->
+        <button id="more" class="text-button more" type="button" aria-expanded="false" aria-controls="new-due new-note">Add date or note</button>
+
+        <div class="field field-due">
+          <label for="new-due">Due date <span class="optional">(optional)</span></label>
+          <input id="new-due" name="due" type="date" max="9999-12-31" aria-describedby="new-due-error">
+          <p id="new-due-error" class="field-error" hidden></p>
+        </div>
+
+        <div class="field field-note">
+          <label for="new-note">Note <span class="optional">(optional)</span></label>
+          <textarea id="new-note" name="note" rows="2" maxlength="500" dir="auto"></textarea>
+        </div>
+
+        <button class="button" type="submit">Add task</button>
+      </form>
+
+      <section id="list" class="list" aria-labelledby="list-title" tabindex="-1">
+        <h2 id="list-title" class="visually-hidden">Task list</h2>
+        <div id="scope" class="scope" hidden></div>
+        <div id="filters" class="filters" role="group" aria-label="Show tasks by status"></div>
+        <div id="groups" class="sheet"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <p id="announcer" class="visually-hidden" role="status"></p>
+
+  <noscript><p class="notice">This page needs JavaScript. Turn it on in your browser settings, then reload.</p></noscript>
+</body>
+</html>
